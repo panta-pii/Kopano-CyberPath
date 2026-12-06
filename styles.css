@@ -515,3 +515,19 @@ html[data-theme="dark"] .hero-copy h1 { text-shadow: 0 4px 28px rgba(3, 8, 22, .
 }
 html[data-theme="light"] .hero-copy h1 em { color: var(--accent-text); }
 html[data-theme="light"] .hero-copy .hero-tag { border-left-color: var(--accent-text); }
+
+/* =====================================================================
+   MOBILE WIDTH FIX
+   Elements that slide in from the side (data-reveal="left"/"right") start
+   60px outside the screen. Phone browsers count that as page width, shrink
+   the whole page to fit it and leave an empty strip on the right (and the
+   menu button looks cut in half). So: never let anything push the page wider
+   than the screen, and on small screens reveal upwards instead of sideways.
+   ===================================================================== */
+html, body { max-width: 100%; overflow-x: hidden; }
+@supports (overflow: clip) { html, body { overflow-x: clip; } main, section, footer, header { overflow-x: clip; } }
+@media (max-width: 900px) {
+  html.js [data-reveal="left"], html.js [data-reveal="right"] { transform: translateY(32px); }
+  html.js [data-reveal].in { transform: none; }
+}
+img, svg, video, canvas, iframe { max-width: 100%; }
