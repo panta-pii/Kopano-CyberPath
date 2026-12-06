@@ -235,79 +235,61 @@ const teams=[
       });
     });
   }
-  const tr = $("#skillsTeamsRoot");
-  if (tr) {
-    tr.innerHTML = `
-      <div class="shared" data-reveal="up"><span class="lbl">\u2192 Shared by all teams</span><div class="tools">${shared.map((s) => `<span>${esc(s)}</span>`).join("")}</div></div>
-      ${teams.map((t) => `
-        <article class="cluster" data-reveal="up">
-          <div>${t.b ? `<span class="badge">${esc(t.b)}</span>` : ""}<h3>${esc(t.n)}</h3><p class="pw">${esc(t.d)}</p><div class="leads">\u2192 Leads: ${esc(t.l)}</div></div>
-          <div>${t.g.map((g) => `<div class="grp"><h4>${esc(g[0])}</h4><div class="tools">${g[1].map((s) => `<span>${esc(s)}</span>`).join("")}</div></div>`).join("")}</div>
-        </article>`).join("")}`;
-  }
 })();
 
-/* Kopano Cyberpath: skills-team cards.
-   Runs after script.js has drawn #skillsTeamsRoot. It (1) tags each card with data-team so
-   team-clusters.css can give it its photo, and (2) puts a small icon beside each group title.
-   It reads the card headings, so it does not depend on card order, and it ignores anything
-   it has already done, so it is safe to run again. No change to script.js is needed. */
+/* ---------- Skills teams: cluster cards. "Learn More" opens that cluster's own page. ---------- */
 (function () {
-  var root = document.getElementById('skillsTeamsRoot');
+  const root = $("#skillsTeamsRoot");
   if (!root) return;
-
-  var TEAMS = [
-    ['cyber', /cyber/i],
-    ['software', /software|web/i],
-    ['ai', /\bai\b|data|\bml\b|machine/i]
-  ];
-
-  var A = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">';
-  var ICONS = {
-    'offensive': A + '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>',
-    'defensive': A + '<path d="M12 3 4 6.5v5.2c0 4.6 3.2 8 8 9.3 4.8-1.3 8-4.7 8-9.3V6.5L12 3Z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg>',
-    'identity & architecture': A + '<circle cx="8" cy="15" r="4"/><path d="m11 12 8-8M16 7l3 3M14 9l2 2"/></svg>',
-    'grc': A + '<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 13l2 2 4-4"/></svg>',
-    'ai security': A + '<rect x="6" y="6" width="12" height="12" rx="2.5"/><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3"/></svg>',
-    'scripting': A + '<rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="m7 9 3 3-3 3M13 15h4"/></svg>',
-    'machine learning': A + '<circle cx="6" cy="7" r="2"/><circle cx="6" cy="17" r="2"/><circle cx="18" cy="12" r="2.4"/><path d="M8 7l8 4.2M8 17l8-4.2M8 7v10"/></svg>',
-    'databases': A + '<ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/></svg>',
-    'infrastructure': A + '<rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/><path d="M7 7h.01M7 17h.01"/></svg>',
-    'engineering': A + '<path d="M12 3 3 8l9 5 9-5-9-5Z"/><path d="m3 13 9 5 9-5M3 17.5l9 5 9-5"/></svg>',
-    'web': A + '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/></svg>',
-    'mobile': A + '<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>',
-    'core engineering': A + '<circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1"/></svg>',
-    'data & infra': A + '<ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/></svg>'
+  const A = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">';
+  const svg = (d) => A + d + "</svg>";
+  const I = {
+    shield: svg('<path d="M12 3 4 6.5v5.2c0 4.6 3.2 8 8 9.3 4.8-1.3 8-4.7 8-9.3V6.5L12 3Z"/><path d="m9 12 2.2 2.2L15.5 10"/>'),
+    network: svg('<circle cx="12" cy="12" r="2.2"/><circle cx="12" cy="4.5" r="1.6"/><circle cx="12" cy="19.5" r="1.6"/><circle cx="4.5" cy="8" r="1.6"/><circle cx="19.5" cy="8" r="1.6"/><circle cx="4.5" cy="16" r="1.6"/><circle cx="19.5" cy="16" r="1.6"/><path d="M12 6v4M12 14v4M5.8 8.8l4.3 2.2M18.2 8.8 13.9 11M5.8 15.2l4.3-2.2M18.2 15.2 13.9 13"/>'),
+    lock: svg('<rect x="5" y="10.5" width="14" height="10" rx="2.2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/>'),
+    bars: svg('<path d="M5 20v-6M11 20V8M17 20v-9M3 20h18"/>'),
+    chip: svg('<rect x="6" y="6" width="12" height="12" rx="2.5"/><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3"/>'),
+    db: svg('<ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/>'),
+    globe: svg('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/>'),
+    gear: svg('<circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1"/>'),
+    phone: svg('<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/>'),
+    arrow: svg('<path d="M5 12h14M13 6l6 6-6 6"/>')
   };
-  var FALLBACK = A + '<circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8"/></svg>';
-
-  function decorate() {
-    var cards = root.querySelectorAll('.cluster');
-    for (var i = 0; i < cards.length; i++) {
-      var card = cards[i];
-
-      if (!card.getAttribute('data-team')) {
-        var heading = card.querySelector('h3');
-        var text = heading ? heading.textContent : '';
-        for (var j = 0; j < TEAMS.length; j++) {
-          if (TEAMS[j][1].test(text)) { card.setAttribute('data-team', TEAMS[j][0]); break; }
-        }
-      }
-
-      var titles = card.querySelectorAll('.grp h4');
-      for (var k = 0; k < titles.length; k++) {
-        var h4 = titles[k];
-        if (h4.querySelector('.g-ico')) continue;
-        var key = h4.textContent.trim().toLowerCase();
-        h4.insertAdjacentHTML('afterbegin', '<span class="g-ico" aria-hidden="true">' + (ICONS[key] || FALLBACK) + '</span>');
-      }
-    }
-  }
-
-  decorate();
-  if ('MutationObserver' in window) {
-    new MutationObserver(decorate).observe(root, { childList: true, subtree: true });
-  }
+  // big glowing emblem in the top-left corner of each card
+  const N = '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">';
+  const EMBLEM = {
+    cyber: N + '<path d="M32 5 10 14v15c0 14 9.3 23.6 22 29 12.7-5.4 22-15 22-29V14L32 5Z" fill="currentColor" fill-opacity=".14"/><rect x="22" y="29" width="20" height="15" rx="3" fill="currentColor" fill-opacity=".35"/><path d="M26 29v-4a6 6 0 0 1 12 0v4"/><path d="M32 35v4"/></svg>',
+    ai: N + '<rect x="14" y="14" width="36" height="36" rx="8" fill="currentColor" fill-opacity=".14"/><path d="M24 6v8M32 6v8M40 6v8M24 50v8M32 50v8M40 50v8M6 24h8M6 32h8M6 40h8M50 24h8M50 32h8M50 40h8"/><path d="M24 40l5-14 5 14M25.8 35h6.4M40 26v14"/></svg>',
+    software: N + '<rect x="6" y="10" width="52" height="44" rx="7" fill="currentColor" fill-opacity=".14"/><path d="M6 21h52M13 15.5h.01M19 15.5h.01M25 15.5h.01"/><path d="m26 31-7 6 7 6M38 31l7 6-7 6M34 29l-4 16"/></svg>'
+  };
+  const chip = (c) => `<span>${I[c[1]]}${esc(c[0])}</span>`;
+  // copy for cyber + AI comes from your approved design; software uses the text already on the site
+  const META = [
+    { key: "cyber", href: "cybersecurity.html", head: ["Cyber", "Security"], br: false,
+      d: "Stay safe in the digital world. Learn how to protect yourself and others online.",
+      chips: [["Ethical Hacking", "shield"], ["Network Security", "network"], ["Digital Safety", "lock"]] },
+    { key: "ai", href: "ai-data-ml.html", head: ["AI, Data &", "Machine Learning"], br: true,
+      d: "Turn data into smart solutions with AI and Machine Learning.",
+      chips: [["Data Mining", "bars"], ["Machine Learning", "chip"], ["Data Science", "db"]] },
+    { key: "software", href: "software-web.html", head: ["Software Engineering &", "Web"], br: true,
+      d: teams[2].d,
+      chips: [["Web Design", "globe"], ["Next.js", "gear"], ["Android", "phone"]] }
+  ];
+  const card = (t, m) => `
+    <article class="cluster-card" data-team="${m.key}" data-reveal="up">
+      <div class="cc-photo" aria-hidden="true"></div>
+      <span class="cc-emblem" aria-hidden="true">${EMBLEM[m.key]}</span>
+      ${t.b ? `<span class="badge">${I.shield}${esc(t.b)}</span>` : ""}
+      <div class="cc-body">
+        <h3>${esc(m.head[0])}${m.br ? "<br>" : ""}<em>${esc(m.head[1])}</em></h3>
+        <p class="pw">${esc(m.d)}</p>
+        <div class="cc-chips">${m.chips.map(chip).join("")}</div>
+        <a class="btn btn-gold cc-more" href="${m.href}" aria-label="Learn more about ${esc(t.n)}">Learn More ${I.arrow}</a>
+      </div>
+    </article>`;
+  root.innerHTML = `
+    <div class="shared" data-reveal="up"><span class="lbl">\u2192 Shared by all teams</span><div class="tools">${shared.map((s) => `<span>${esc(s)}</span>`).join("")}</div></div>
+    <div class="cluster-grid">${teams.map((t, i) => card(t, META[i])).join("")}</div>`;
 })();
 
 /* ---------- Team photos: fall back to initials if an image is missing ---------- */

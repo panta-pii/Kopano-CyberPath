@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Software Engineering &amp; Web Cluster | Kopano Cyberpath</title>
+<meta name="description" content="Builds the sites, apps and tools learners ship in their first real projects." />
+<meta name="theme-color" content="#071226" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Software Engineering &amp; Web Cluster | Kopano Cyberpath" />
+<meta property="og:description" content="Builds the sites, apps and tools learners ship in their first real projects." />
+<meta property="og:image" content="logo.png" />
+<link rel="icon" type="image/png" href="logo.png" />
+<!-- Sets the theme before first paint (saved choice, else system setting, else dark) so there is no flash. -->
+<script>
+(function () {
+  var t = "dark";
+  try { t = localStorage.getItem("kopano-theme") || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark"); } catch (e) {}
+  document.documentElement.setAttribute("data-theme", t);
+  document.documentElement.classList.add("js");
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+<link rel="stylesheet" href="cluster-page.css" />
+</head>
+<body id="top">
+<div class="loader" id="loader" aria-hidden="true"><img src="logo.png" alt="" width="96" height="63" /></div>
+<a class="skip" href="#main">Skip to main content</a>
+<div class="progress" aria-hidden="true"></div>
+<header class="nav" id="nav">
+  <div class="nav-in">
+    <a class="brand" href="index.html" aria-label="Kopano Cyberpath, back to top"><img src="logo.png" alt="" width="46" height="46" /><span>Kopano <b>Cyberpath</b></span></a>
+    <nav class="links" id="links" aria-label="Main"><a href="index.html#mission">Mission</a><a href="index.html#partners">Partners</a><a href="index.html#programs" aria-current="page">Programs</a><a href="index.html#team">Team</a><a href="index.html#contact">Contact</a><a class="btn btn-gold only-m" href="index.html#contact">Contact Us</a></nav>
+    <div class="nav-act">
+      <button type="button" class="icon-btn theme" id="themeToggle" aria-label="Switch to light theme" aria-pressed="false"><span class="i-sun"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></svg></span><span class="i-moon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5Z"/></svg></span></button>
+      <a class="btn btn-gold sm hide-m" href="index.html#contact">Contact Us</a>
+      <button type="button" class="icon-btn burger" id="burger" aria-expanded="false" aria-controls="links" aria-label="Open menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+<main id="main" class="cp-main" data-team="software">
+  <div class="wrap">
+    <a class="cd-back" href="index.html#skills-teams"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span>Back to Clusters</span></a>
+
+    <header class="cd-hero" aria-labelledby="pageTitle">
+      <div class="cd-copy">
+        <div class="cd-title"><span class="cd-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 8-5 4 5 4M16 8l5 4-5 4M13.5 5l-3 14"/></svg></span><h1 id="pageTitle">Software Engineering &amp;<br><em>Web</em></h1></div>
+        
+        <p class="cd-tag">Builds the sites, apps and tools learners ship in their first real projects.</p>
+        <div class="leads">&rarr; Leads: Coding &amp; Tech Skills</div>
+        <div class="cc-chips"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/></svg>Web Design</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1"/></svg>Next.js</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>Android</span></div>
+        <div class="cd-actions"><a class="btn btn-gold" href="#courses">Explore Courses <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn btn-ghost" href="index.html#contact">Contact Us</a></div>
+      </div>
+    </header>
+
+    <dl class="glance" aria-label="The Software Engineering &amp; Web cluster at a glance">
+      <div><dd>4</dd><dt>Learning areas</dt></div>
+      <div><dd>12</dd><dt>Working skills</dt></div>
+      <div><dd>3</dd><dt>Curriculum levels</dt></div>
+      <div><dd>12</dd><dt>Course phases</dt></div>
+    </dl>
+
+    <section class="cp-sec" aria-label="About and courses">
+      <div class="cd-grid">
+        <section class="dp about" aria-labelledby="about-h" data-reveal="up">
+          <h2 id="about-h"><span class="dp-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></span>About the Cluster</h2>
+          <p class="muted">Software Engineering &amp; Web Team: Builds the sites, apps and tools learners ship in their first real projects. Our cluster focuses on:</p>
+          <ul class="checks"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 7"/></svg><span>Web</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 7"/></svg><span>Mobile</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 7"/></svg><span>Core Engineering</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 7"/></svg><span>Data &amp; Infra</span></li></ul>
+          <p class="lbl">&rarr; Shared by all teams</p><div class="tools"><span>Networking</span><span>Linux</span><span>Python</span><span>Cloud</span><span>Databases</span><span>AI / ML</span></div>
+        </section>
+        <section class="dp courses" id="courses" aria-labelledby="courses-h" data-reveal="up">
+          <h2 id="courses-h"><span class="dp-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 9 10-5 10 5-10 5L2 9Z"/><path d="M6 11.5V16c0 1.2 2.7 3 6 3s6-1.8 6-3v-4.5"/></svg></span>Courses &amp; Learning Areas</h2>
+          <div class="tiles"><div class="tile"><span class="tile-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/></svg></span><h3>Web</h3><div class="tools"><span>Web Design</span><span>Next.js</span><span>Flask</span><span>FastAPI</span><span>PHP &amp; MySQL</span></div></div><div class="tile"><span class="tile-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></span><h3>Mobile</h3><div class="tools"><span>Android</span><span>Java</span></div></div><div class="tile"><span class="tile-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1"/></svg></span><h3>Core Engineering</h3><div class="tools"><span>Software Engineering</span><span>Threads / JVM</span><span>Git / GitHub</span></div></div><div class="tile"><span class="tile-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/></svg></span><h3>Data &amp; Infra</h3><div class="tools"><span>Data Mining</span><span>Network Infrastructure</span></div></div></div>
+          <a class="btn btn-gold" href="index.html#curriculum-levels">Browse the full curriculum <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </section>
+      </div>
+    </section>
+
+    <section class="cp-sec" aria-labelledby="pathTitle">
+      <header class="sec-head"><p class="eyebrow">The Learning Path</p><h2 id="pathTitle">Three levels. Twelve phases. One path from first login to first job.</h2><p class="sec-sub">Every level has four phases that build on one another. Here is the full Software Engineering &amp; Web track, with what you learn and the working skills in each phase.</p></header>
+      <div class="lvl-grid">
+        <div class="lvl-col">
+          <div class="lvl-head"><p class="eyebrow">Entry Level</p><h3>Four phases. One path from first login to first job.</h3><p>For learners with no prior experience. Delivered in person at orphanages and community centres, hybrid where connectivity allows, and via mobile labs in remote areas.</p></div>
+          <article class="ph-card" data-reveal="up">
+            <div class="ph-top"><span class="ph-n">01</span><h4>How the Web Works</h4></div>
+            <p>Browsers, servers, links and URLs, with a first page built in HTML.</p>
+            <p class="goal2">&rarr; Build your first web page.</p>
+            <div class="lbl">Working skills</div><div class="tools"><span>Web Design</span><span>Networking</span></div>
+          </article>
+          <article class="ph-card" data-reveal="up">
+            <div class="ph-top"><span class="ph-n">02</span><h4>HTML &amp; CSS Styling</h4></div>
+            <p>Layouts, colours, fonts and responsive design for phones and desktops.</p>
+            <p class="goal2">&rarr; Make it look good.</p>
+            <div class="lbl">Working skills</div><div class="tools"><span>Web Design</span><span>Web Dev</span></div>
+          </article>
+          <article class="ph-card" data-reveal="up">
+            <div class="ph-top"><span class="ph-n">03</span><h4>Logic &amp; Git</h4></div>
+            <p>Variables, conditions and loops in Python, and saving work with Git and GitHub.</p>
+            <p class="goal2">&rarr; Think like a programmer.</p>
+            <div class="lbl">Working skills</div><div class="tools"><span>Python</span><span>OOP</span><span>Git / GitHub</span></div>
+          </article>
+          <article class="ph-card" data-reveal="up">
+            <div class="ph-top"><span class="ph-n">04</span><h4>Launch a Personal Site</h4></div>
+            <p>Publish a personal website or mini app and present it to peers.</p>
+            <p class="goal2">&rarr; Ship it online.</p>
+            <div class="lbl">Working skills</div><div class="tools"><span>Web Dev</span><span>Git / GitHub</span></div>
+          </article>
+        </div>
+        <div class="lvl-col">
+          <div class="lvl-head"><p class="eyebrow">Intermediate</p><h3>Four phases. From curious user to capable builder.</h3><p>For learners who finished the entry track or already know the basics. Hands-on labs and guided practice, with real tools in safe, isolated environments.</p></div>
+          <article class="ph-card" data-reveal="up">
+            <div class="ph-top"><span class="ph-n">01</span><h4>Front-End Foundations</h4></div>
+            <p>Responsive layouts, JavaScript basics and building interfaces with Next.js.</p>
+            <p class="goal2">&rarr; Build interactive pages.</p>
+            <div class="lbl">Working skills</div><div class="tools"><span>Web Dev</span><span>Next.js</span><span>Web Design</span></div>
+          </article>
+          <article class="ph-card" data-reveal="up">
+            <div class="ph-top"><span class="ph-n">02</span><h4>Back-End with Python</h4></div>
+            <p>Build APIs and server logic with Flask and FastAPI, backed by a database.</p>
+            <p class="goal2">&rarr; Power a site with an API.</p>
+            <div class="lbl">Working skills</div><div class="tools"><span>Python</span><span>Flask</span><span>FastAPI</span><span>MySQL</span></div>
+          </article>
+          <article class="ph-card" data-reveal="up">
+            <div class="ph-top"><span class="ph-n">03</span><h4>Mobile &amp; Java</h4></div>
+            <p>Object-oriented programming in Java and a first Android app.</p>
+            <p class="goal2">&rarr; Build your first app.</p>
+            <div class="lbl">Working skills</div><div class="tools"><span>Java</span><span>OOP</span><span>Android</span></div>
+          </article>
+          <article class="ph-card" data-reveal="up">
+            <div class="ph-top"><span class="ph-n">04</span><h4>Full-Stack Project</h4></div>
+            <p>Plan, build and ship a web or mobile project with PHP &amp; MySQL or Python, using Git workflows.</p>
+            <p class="goal2">&rarr; Ship a team project.</p>
+            <div class="lbl">Working skills</div><div class="tools"><span>PHP &amp; MySQL</span><span>Git / GitHub</span><span>Software Engineering</span></div>
+          </article>
+        </div>
+        <div class="lvl-col">
+          <div class="lvl-head"><p class="eyebrow">Advanced</p><h3>Four phases. From builder to industry professional.</h3><p>For learners ready for industry-level work. Specialist tracks, real client scenarios, and direct mentorship from partner professionals and university faculty.</p></div>
+          <article class="ph-card" data-reveal="up">
+            <div class="ph-top"><span class="ph-n">01</span><h4>Software Architecture</h4></div>
+            <p>Design patterns, clean architecture, concurrency and threads on the JVM.</p>
+            <p class="goal2">&rarr; Design systems that last.</p>
+            <div class="lbl">Working skills</div><div class="tools"><span>Software Engineering</span><span>Threads / JVM</span><span>Java</span></div>
+          </article>
+          <article class="ph-card" data-reveal="up">
+            <div class="ph-top"><span class="ph-n">02</span><h4>Advanced Web &amp; APIs</h4></div>
+            <p>Production Next.js, FastAPI services, authentication and performance.</p>
+            <p class="goal2">&rarr; Build production-grade apps.</p>
+            <div class="lbl">Working skills</div><div class="tools"><span>Next.js</span><span>FastAPI</span><span>Web Dev</span></div>
+          </article>
+          <article class="ph-card" data-reveal="up">
+            <div class="ph-top"><span class="ph-n">03</span><h4>Mobile, Cloud &amp; DevOps</h4></div>
+            <p>Ship Android apps and deploy services to the cloud with CI/CD pipelines and solid network infrastructure.</p>
+            <p class="goal2">&rarr; Deploy and scale.</p>
+            <div class="lbl">Working skills</div><div class="tools"><span>Android</span><span>Cloud</span><span>Network Infrastructure</span></div>
+          </article>
+          <article class="ph-card" data-reveal="up">
+            <div class="ph-top"><span class="ph-n">04</span><h4>Capstone &amp; Career Launch</h4></div>
+            <p>A real build for a partner organisation, plus internships and mentoring younger learners.</p>
+            <p class="goal2">&rarr; Start your career and lead others.</p>
+            <div class="lbl">Working skills</div><div class="tools"><span>Project Management</span><span>Software Engineering</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="cp-sec" aria-labelledby="careerTitle">
+      <div class="career" data-reveal="up">
+        <div><p class="eyebrow">Career Launch</p><h2 id="careerTitle">Capstone &amp; Career Launch</h2><p>A real build for a partner organisation, plus internships and mentoring younger learners.</p><p class="goal">&rarr; Start your career and lead others.</p></div>
+        <div><div class="lbl">Working skills</div><div class="tools"><span>Project Management</span><span>Software Engineering</span></div><div class="cd-actions" style="margin-top:22px"><a class="btn btn-gold" href="index.html#contact">Talk to us <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div>
+      </div>
+    </section>
+
+    <section class="cp-sec" aria-labelledby="deliverTitle">
+      <header class="sec-head"><p class="eyebrow">How It's Delivered</p><h2 id="deliverTitle">Learn where you are.</h2><p class="sec-sub">Delivered in person at orphanages and community centres, hybrid where connectivity allows, and via mobile labs in remote areas.</p></header>
+      <ul class="modes"><li class="mode" data-reveal="up" style="--i:0"><span class="mode-ico"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V9l8-5 8 5v11"/><path d="M2.5 20h19M9 20v-6h6v6"/><circle cx="12" cy="10" r="1.2" fill="currentColor"/></svg></span><h3>In-Person</h3><p>At orphanages and community centres</p></li><li class="mode" data-reveal="up" style="--i:1"><span class="mode-ico"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="11" rx="2"/><path d="M2 19.5h20"/><path d="M8.5 11.2a5 5 0 0 1 7 0M10.3 13a2.5 2.5 0 0 1 3.4 0"/></svg></span><h3>Hybrid</h3><p>Online plus offline, built for low bandwidth</p></li><li class="mode" data-reveal="up" style="--i:2"><span class="mode-ico"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 16V8.5a1.5 1.5 0 0 1 1.5-1.5h9v9"/><path d="M13 10h4.2l3.3 3.3V16H13"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/><path d="M6 10h4"/></svg></span><h3>Mobile Labs</h3><p>Bringing the classroom to remote areas</p></li></ul>
+    </section>
+
+    <section class="cp-sec" aria-labelledby="otherTitle">
+      <header class="sec-head"><p class="eyebrow">Explore More</p><h2 id="otherTitle">The other clusters.</h2></header>
+      <div class="other-grid">
+        <article class="other-card" data-team="cyber" data-reveal="up">
+          <div class="oc-photo" aria-hidden="true"></div>
+          <h3>Cyber<em>Security</em></h3>
+          <p>Stay safe in the digital world. Learn how to protect yourself and others online.</p>
+          <a class="btn btn-gold oc-more" href="cybersecurity.html" aria-label="Learn more about Cybersecurity Team">Learn More <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </article>
+        <article class="other-card" data-team="ai" data-reveal="up">
+          <div class="oc-photo" aria-hidden="true"></div>
+          <h3>AI, Data &amp;<br><em>Machine Learning</em></h3>
+          <p>Turn data into smart solutions with AI and Machine Learning.</p>
+          <a class="btn btn-gold oc-more" href="ai-data-ml.html" aria-label="Learn more about AI, Data &amp; ML Team">Learn More <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </article>
+      </div>
+    </section>
+
+    <section class="cp-sec" aria-labelledby="involveTitle">
+      <div class="cd-grid"><section class="dp" aria-labelledby="involveTitle" data-reveal="up">
+        <h2 id="involveTitle"><span class="dp-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><circle cx="17" cy="9" r="2.5"/><path d="M3 19c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5M15.5 14c3 0 5.5 1.6 5.5 5"/></svg></span>Get Involved</h2>
+        <div class="inv">
+          <div><p class="muted">Want to learn, mentor or partner with the Software Engineering &amp; Web Team? Get in touch and be part of the community.</p>
+            <ul class="info-list"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg><a href="mailto:cyberpathngo@gmail.com">cyberpathngo@gmail.com</a></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 4h3l1.4 4.2-2 1.6a12.3 12.3 0 0 0 5.3 5.3l1.6-2 4.2 1.4v3a1.5 1.5 0 0 1-1.6 1.5A16 16 0 0 1 4 5.6 1.5 1.5 0 0 1 5.5 4Z"/></svg><a href="tel:+26657296538">+266 5729 6538</a></li></ul></div>
+          <ul class="inv-links"><li><a href="index.html#contact">Partner With a University</a></li><li><a href="index.html#contact">Volunteer as a Mentor</a></li><li><a href="index.html#contact">Donate &amp; Sponsor</a></li><li><a href="index.html#contact">Join the Team</a></li></ul>
+          <a class="btn btn-gold" href="index.html#contact">Contact Us <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </section></div>
+    </section>
+  </div>
+</main>
+<footer class="footer">
+  <svg class="wave" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 C240 100 480 0 720 40 C960 80 1200 10 1440 50 V90 H0Z"/></svg>
+  <div class="wrap">
+    <div class="news" data-reveal="up">
+      <div><h2>Stay on the path.</h2><p>Occasional updates on workshops, hackathons, and new cohorts. No spam.</p></div>
+      <form id="newsletterForm" novalidate><label class="sr" for="nlEmail">Email address</label><input type="email" id="nlEmail" placeholder="you@example.com" autocomplete="email" required /><button type="submit" class="btn btn-gold">Subscribe</button></form>
+    </div>
+    <div class="f-grid">
+      <div class="f-brand"><a class="brand" href="index.html" aria-label="Kopano Cyberpath, back to top"><img src="logo.png" alt="" width="46" height="46" /><span>Kopano <b>Cyberpath</b></span></a>
+        <p>Empowering orphaned and underserved youth in Lesotho with cybersecurity and digital skills through education, mentorship, and university collaboration.</p><div class="socs"><a class="soc" href="#" aria-label="WhatsApp"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.6A8 8 0 0 1 8.3 18.6L4 20l1.4-4.1A8 8 0 1 1 20 11.6Z"/><path d="M9.2 8.8c.3 2.6 2.6 4.9 5.3 5.4l1.3-1.4-2-1-.9.7a4.4 4.4 0 0 1-1.7-1.7l.7-.9-1-2-1.7.9Z" fill="currentColor" stroke="none"/></svg></a><a class="soc" href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M8 10.5V16M8 7.6v.1M11.5 16v-3.2c0-1.4 1-2.3 2.2-2.3s2 .9 2 2.3V16M11.5 10.5V16"/></svg></a><a class="soc" href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 21v-8h2.6l.4-3H14V8.3c0-.9.3-1.5 1.6-1.5H17V4.1A19 19 0 0 0 14.9 4C12.8 4 11 5.3 11 7.8V10H8.5v3H11v8"/></svg></a><a class="soc" href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r=".9" fill="currentColor"/></svg></a><a class="soc" href="#" aria-label="YouTube"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="m10 9.5 5 2.5-5 2.5Z" fill="currentColor"/></svg></a><a class="soc" href="#" aria-label="X"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.5 19 19.5M19 4.5 5 19.5"/></svg></a></div></div>
+      <div class="f-col"><h3>Explore</h3><ul><li><a href="index.html#mission">Mission</a></li><li><a href="index.html#partners">Partners</a></li><li><a href="index.html#programs">Programs</a></li><li><a href="index.html#team">Team</a></li><li><a href="index.html#contact">Contact</a></li></ul></div>
+      <div class="f-col"><h3>Curriculum</h3><ul><li><a href="index.html#programs">Digital Literacy &amp; Basic Tech</a></li><li><a href="index.html#programs">Cybersecurity 101</a></li><li><a href="index.html#programs">Coding &amp; Tech Skills</a></li><li><a href="index.html#programs">Career &amp; Digital Citizenship</a></li></ul></div>
+      <div class="f-col"><h3>Get Involved</h3><ul><li><a href="index.html#contact">Partner With a University</a></li><li><a href="index.html#contact">Volunteer as a Mentor</a></li><li><a href="index.html#contact">Donate &amp; Sponsor</a></li><li><a href="index.html#contact">Join the Team</a></li></ul></div>
+      <div class="f-col"><h3>Contact</h3><ul class="info-list"><li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.1 7-11.5A7 7 0 0 0 5 9.5C5 14.9 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.4"/></svg><span>Maseru, Lesotho</span></li><li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg><a href="mailto:cyberpathngo@gmail.com">cyberpathngo@gmail.com</a></li><li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 4h3l1.4 4.2-2 1.6a12.3 12.3 0 0 0 5.3 5.3l1.6-2 4.2 1.4v3a1.5 1.5 0 0 1-1.6 1.5A16 16 0 0 1 4 5.6 1.5 1.5 0 0 1 5.5 4Z"/></svg><a href="tel:+26657296538">+266 5729 6538</a></li></ul></div>
+    </div>
+    <div class="f-bottom"><p>&copy; <span id="year">2026</span> Kopano Cyberpath. All rights reserved. &middot; Registered NGO, Maseru, Lesotho.</p>
+      <p class="f-links"><a href="#">Privacy Policy</a><a href="#">Terms of Use</a><a class="to-top" href="#top" aria-label="Back to top"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></a></p></div>
+  </div>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,128 @@
+/* =====================================================================
+   Kopano Cyberpath — cluster-page.css
+   Styles for the three full cluster pages (cybersecurity.html, ai-data-ml.html,
+   software-web.html). Loads AFTER styles.css, so it uses the same theme variables
+   and works in dark and light mode.
+   ===================================================================== */
+.cp-main { padding: calc(var(--nav-h) + 22px) 0 clamp(56px, 8vw, 100px); }
+.cp-sec { margin-top: clamp(40px, 6vw, 80px); }
+.cp-sec > .sec-head { margin-bottom: clamp(22px, 3vw, 36px); }
+.cp-sec .sec-head h2 { font-size: clamp(1.7rem, 3.4vw, 2.5rem); }
+
+/* back link */
+.cd-back { display: inline-flex; align-items: center; gap: 10px; padding: 10px 18px 10px 14px; margin-bottom: 18px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--text); font-weight: 700; font-size: .92rem; transition: border-color .2s, transform .25s var(--ease); }
+.cd-back:hover { border-color: var(--accent); transform: translateX(-3px); }
+.cd-back svg { width: 18px; height: 18px; color: var(--accent-text); }
+
+/* hero */
+.cd-hero { position: relative; isolation: isolate; overflow: hidden; display: grid; align-items: center; min-height: clamp(380px, 38vw, 480px); padding: clamp(24px, 4.4vw, 56px); border-radius: calc(var(--r) + 10px); background: var(--surface); border: 1px solid color-mix(in srgb, var(--team) 40%, var(--line)); }
+.cd-hero::before { content: ""; position: absolute; z-index: -2; top: 0; right: 0; bottom: 0; width: 62%; background: var(--team-img) var(--team-pos) / cover no-repeat; -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 55%); mask-image: linear-gradient(to right, transparent 0%, #000 55%); }
+.cd-hero::after { content: ""; position: absolute; z-index: -1; inset: 0; pointer-events: none; background: radial-gradient(55% 80% at 100% 100%, color-mix(in srgb, var(--team) 22%, transparent), transparent 70%); }
+.cd-copy { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; max-width: min(100%, 580px); min-width: 0; }
+.cd-title { display: flex; align-items: center; gap: clamp(14px, 2vw, 22px); }
+.cd-ico { flex: none; display: grid; place-items: center; width: clamp(60px, 7.5vw, 88px); aspect-ratio: 1; border-radius: 24px; color: var(--team); background: color-mix(in srgb, var(--team) 15%, transparent); border: 1px solid color-mix(in srgb, var(--team) 40%, transparent); box-shadow: 0 0 30px color-mix(in srgb, var(--team) 22%, transparent); }
+.cd-ico svg { width: 56%; height: 56%; }
+.cd-hero h1 { font-size: clamp(2.1rem, 5vw, 3.8rem); line-height: 1.04; overflow-wrap: anywhere; }
+.cd-hero h1 em { color: var(--team); }
+.cd-tag { color: var(--muted); font-size: clamp(1.02rem, 1.5vw, 1.2rem); max-width: 52ch; }
+.cd-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.btn-ghost { background: color-mix(in srgb, var(--surface) 70%, transparent); color: var(--text); border: 1px solid var(--line); }
+.btn-ghost:hover { transform: translateY(-3px); border-color: var(--accent); }
+.badge { display: inline-flex; align-items: center; gap: 8px; padding: 6px 13px; border-radius: 999px; font-size: .72rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--team); background: color-mix(in srgb, var(--team) 14%, transparent); border: 1px solid color-mix(in srgb, var(--team) 35%, transparent); }
+.badge svg { width: 14px; height: 14px; }
+.leads { padding: 12px 16px; border-radius: var(--r-sm); border-left: 3px solid var(--accent); background: var(--glow); font-weight: 700; font-size: .92rem; line-height: 1.45; color: var(--accent-text); }
+.cc-chips { display: flex; flex-wrap: wrap; gap: 10px; }
+.cc-chips span { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; font-size: .85rem; font-weight: 700; color: var(--text); background: color-mix(in srgb, var(--team) 10%, var(--surface)); border: 1px solid color-mix(in srgb, var(--team) 38%, transparent); }
+.cc-chips svg { width: 17px; height: 17px; color: var(--team); flex: none; }
+
+/* at a glance */
+.glance { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(12px, 2vw, 20px); margin-top: clamp(18px, 2.4vw, 28px); }
+.glance > div { display: flex; flex-direction: column-reverse; gap: 4px; padding: 18px 20px; border-radius: var(--r-sm); background: var(--surface); border: 1px solid var(--line); min-width: 0; }
+.glance dd { font-size: clamp(1.7rem, 3vw, 2.4rem); font-weight: 800; letter-spacing: -.02em; line-height: 1.1; color: var(--team); font-variant-numeric: tabular-nums; }
+.glance dt { font-size: .82rem; font-weight: 600; color: var(--muted); line-height: 1.3; }
+
+/* panels */
+.cd-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(16px, 2.2vw, 24px); align-items: stretch; }
+.dp { grid-column: 1 / -1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 16px; padding: clamp(20px, 2.6vw, 30px); border-radius: var(--r); background: var(--surface); border: 1px solid var(--line); }
+.dp.about { grid-column: span 4; }
+.dp.courses { grid-column: span 8; }
+.dp > * { max-width: 100%; }
+.dp h2, .dp h3 { display: flex; align-items: center; gap: 12px; font-size: 1.25rem; color: var(--accent-text); }
+.dp-ico { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 12px; background: var(--glow); color: var(--accent-text); }
+.dp-ico svg { width: 22px; height: 22px; }
+.dp .lbl { margin: 4px 0 0; }
+.checks { display: grid; gap: 10px; }
+.checks li { display: flex; align-items: center; gap: 12px; font-weight: 600; }
+.checks svg { flex: none; width: 22px; height: 22px; padding: 3px; border-radius: 50%; background: var(--accent); color: var(--on-gold); stroke-width: 3; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); gap: 14px; width: 100%; }
+.tile { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: 16px; border-radius: var(--r-sm); background: color-mix(in srgb, var(--surface2) 60%, transparent); border: 1px solid var(--line); transition: border-color .25s, transform .3s var(--ease); min-width: 0; }
+.tile:hover { border-color: var(--team); transform: translateY(-3px); }
+.tile-ico { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; color: var(--team); background: color-mix(in srgb, var(--team) 15%, transparent); border: 1px solid color-mix(in srgb, var(--team) 32%, transparent); }
+.tile-ico svg { width: 22px; height: 22px; }
+.tile h3 { font-size: 1rem; color: var(--team); display: block; }
+.dp .btn svg, .cd-actions .btn svg, .oc-more svg { width: 18px; height: 18px; flex: none; }
+
+/* full learning path */
+.lvl-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 2.2vw, 24px); align-items: start; }
+.lvl-col { display: grid; gap: 14px; min-width: 0; }
+.lvl-head { padding: clamp(18px, 2.2vw, 26px); border-radius: var(--r); background: linear-gradient(160deg, var(--surface), var(--surface2)); border: 1px solid color-mix(in srgb, var(--team) 35%, var(--line)); }
+.lvl-head .eyebrow { margin-bottom: 8px; color: var(--team); }
+.lvl-head h3 { font-size: 1.2rem; margin-bottom: 8px; }
+.lvl-head p { color: var(--muted); font-size: .92rem; }
+.ph-card { padding: 18px 20px 20px; border-radius: var(--r); background: var(--surface); border: 1px solid var(--line); min-width: 0; transition: border-color .25s, box-shadow .3s; }
+.ph-card:hover { border-color: var(--team); box-shadow: var(--shadow); }
+.ph-top { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+.ph-card .ph-n { flex: none; }
+.ph-card h4 { font-size: 1.02rem; line-height: 1.3; }
+.ph-card p { color: var(--muted); font-size: .92rem; }
+.ph-card .goal2 { margin: 12px 0 0; font-size: .86rem; }
+.ph-card .lbl { margin: 14px 0 8px; }
+
+/* career launch */
+.career { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(18px, 3vw, 40px); align-items: center; padding: clamp(22px, 3.4vw, 40px); border-radius: calc(var(--r) + 6px); background: linear-gradient(135deg, var(--surface), color-mix(in srgb, var(--team) 10%, var(--surface))); border: 1px solid color-mix(in srgb, var(--team) 36%, var(--line)); }
+.career h2 { font-size: clamp(1.5rem, 2.8vw, 2.1rem); margin: 6px 0 10px; }
+.career .goal { color: var(--accent-text); font-weight: 700; margin-top: 6px; }
+.career p { color: var(--muted); }
+
+/* delivery */
+.cp-sec .modes { margin-bottom: 0; }
+
+/* other clusters */
+.other-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 2.4vw, 28px); }
+.other-card { position: relative; isolation: isolate; display: flex; flex-direction: column; justify-content: flex-end; gap: 10px; min-height: clamp(300px, 28vw, 360px); padding: clamp(20px, 2.4vw, 30px); border-radius: 28px; overflow: hidden; color: #F3F6FC; background: #071226; border: 2px solid color-mix(in srgb, var(--tc) 70%, transparent); box-shadow: 0 0 36px color-mix(in srgb, var(--tc) 22%, transparent), 0 20px 50px rgba(0, 0, 0, .28); transition: transform .4s var(--ease), box-shadow .4s, border-color .3s; }
+.other-card:hover { transform: translateY(-5px); border-color: var(--tc); box-shadow: 0 0 56px color-mix(in srgb, var(--tc) 38%, transparent), 0 26px 60px rgba(0, 0, 0, .36); }
+.other-card .oc-photo { position: absolute; inset: 0; z-index: -2; background: var(--team-img) var(--team-pos) / cover no-repeat; }
+.other-card .oc-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, color-mix(in srgb, var(--tc) 16%, transparent) 0%, transparent 25%, rgba(4, 10, 26, .78) 60%, rgba(4, 10, 26, .97) 100%); }
+.other-card h3 { font-size: clamp(1.6rem, 2.6vw, 2.3rem); line-height: 1.06; color: #fff; }
+.other-card h3 em { color: var(--tc); }
+.other-card p { color: rgba(243, 246, 252, .9); max-width: 44ch; }
+.oc-more { align-self: flex-start; margin-top: 6px; }
+.oc-more::after { content: ""; position: absolute; inset: -9999px; }
+
+/* get involved */
+.inv { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) auto; gap: clamp(18px, 3vw, 40px); align-items: center; width: 100%; }
+.inv-links { display: grid; gap: 10px; }
+.inv-links a { color: var(--muted); font-weight: 600; transition: color .2s, padding .2s; }
+.inv-links a:hover { color: var(--text); padding-left: 4px; }
+.dp .info-list { width: 100%; margin-top: 14px; }
+.dp .info-list svg { width: 20px; height: 20px; flex: none; }
+.dp .muted { color: var(--muted); }
+
+@media (max-width: 1100px) {
+  .dp.about, .dp.courses { grid-column: 1 / -1; }
+  .lvl-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .glance { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 900px) {
+  .cd-hero { align-items: end; min-height: 0; padding-top: calc(clamp(180px, 44vw, 300px) + 20px); }
+  .cd-hero::before { left: 0; width: 100%; bottom: auto; height: clamp(180px, 44vw, 300px); -webkit-mask-image: linear-gradient(to bottom, #000 40%, transparent 100%); mask-image: linear-gradient(to bottom, #000 40%, transparent 100%); }
+  .career, .inv { grid-template-columns: 1fr; align-items: start; }
+}
+@media (max-width: 680px) {
+  .lvl-grid, .other-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 480px) {
+  .cd-title { flex-direction: column; align-items: flex-start; }
+  .cc-chips span { font-size: .8rem; padding: 7px 12px; }
+  .glance { gap: 10px; } .glance > div { padding: 14px; }
+}
