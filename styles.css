@@ -478,3 +478,40 @@ html.js [data-reveal].in { opacity: 1; transform: none; }
 @media (max-width: 640px) { .stats dd { font-size: 1.25rem; white-space: nowrap; } .stats > div { padding: 12px 12px; } .stats dt { font-size: .72rem; } }
 
 .soc.labelled { width: auto; height: 44px; display: inline-flex; align-items: center; gap: 9px; padding: 0 16px 0 13px; border-radius: 999px; font-weight: 700; font-size: .88rem; }
+
+
+/* =====================================================================
+   HERO TEXT — bigger, properly spaced (works with or without the stat cards)
+   ===================================================================== */
+@media (min-width: 901px) {
+  .hero { min-height: clamp(640px, 94vh, 880px); display: grid; align-items: center; }
+}
+.hero-copy { display: flex; flex-direction: column; align-items: flex-start; max-width: 640px; }
+.hero-copy .pill { padding: 10px 20px; font-size: clamp(.88rem, 1.1vw, 1rem); margin-bottom: clamp(20px, 2.6vw, 32px); }
+.hero-copy h1 {
+  font-size: clamp(2.7rem, 6.4vw, 5.3rem); line-height: 1.04; letter-spacing: -.035em;
+  text-wrap: balance; overflow-wrap: break-word; max-width: 12ch;
+}
+html[data-theme="dark"] .hero-copy h1 { text-shadow: 0 4px 28px rgba(3, 8, 22, .55); }
+.hero-copy h1 em { font-style: normal; color: var(--accent); }
+.hero-copy .hero-tag {
+  margin: clamp(22px, 3vw, 36px) 0 clamp(30px, 4vw, 48px);
+  padding-left: 18px; border-left: 4px solid var(--accent);
+  font-style: normal; font-weight: 700; letter-spacing: .16em; text-transform: uppercase;
+  font-size: clamp(1rem, 1.7vw, 1.35rem); line-height: 1.5; color: var(--text);
+}
+.hero-copy .hero-cta { margin: 0; }
+.hero-copy .hero-cta .btn.lg { padding: 18px 38px; font-size: clamp(1.05rem, 1.4vw, 1.2rem); }
+.hero-copy .stats { margin-top: clamp(36px, 5vw, 56px); }
+
+@media (max-width: 960px) {
+  .hero-copy { align-items: center; max-width: 100%; margin-inline: auto; text-align: center; }
+  .hero-copy h1 { max-width: 14ch; font-size: clamp(2.5rem, 10.5vw, 4.2rem); }
+  .hero-copy .hero-tag { padding: 0; border: 0; letter-spacing: .14em; margin-top: 22px; }
+}
+@media (max-width: 400px) {
+  .hero-copy .hero-tag { letter-spacing: .08em; font-size: .95rem; }
+  .hero-copy .hero-cta .btn.lg { padding: 16px 28px; }
+}
+html[data-theme="light"] .hero-copy h1 em { color: var(--accent-text); }
+html[data-theme="light"] .hero-copy .hero-tag { border-left-color: var(--accent-text); }
