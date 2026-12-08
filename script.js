@@ -292,6 +292,46 @@ const teams=[
     <div class="cluster-grid">${teams.map((t, i) => card(t, META[i])).join("")}</div>`;
 })();
 
+/* ---------- Partners: rebuilt from this list. To add a partner, add one line to PARTNERS. ---------- */
+(function () {
+  const sec = $("#partners");
+  if (!sec) return;
+  const FLAGS = {
+    ls: '<rect width="30" height="20" fill="#fff"/><rect width="30" height="6" fill="#00209F"/><rect y="14" width="30" height="6" fill="#009543"/><path d="M15 6.8 11.6 13h6.8z M15 6.4a.9.9 0 1 1 0 .01" fill="#000"/>',
+    za: '<rect width="30" height="10" fill="#DE3831"/><rect y="10" width="30" height="10" fill="#002395"/><path d="M0 2 9.5 10 0 18M9.5 10H30" stroke="#fff" stroke-width="4" fill="none"/><path d="M0 2 9.5 10 0 18M9.5 10H30" stroke="#007A4D" stroke-width="2.2" fill="none"/><path d="M0 0 10.5 10 0 20Z" fill="#FFB612"/><path d="M0 2.6 7.6 10 0 17.4Z" fill="#000"/>',
+    gh: '<rect width="30" height="20" fill="#FCD116"/><rect width="30" height="6.7" fill="#CE1126"/><rect y="13.3" width="30" height="6.7" fill="#006B3F"/><path d="m15 6.4 1.15 3.3h3.45l-2.8 2 1.05 3.3L15 13l-2.85 2 1.05-3.3-2.8-2h3.45z" fill="#000"/>',
+    ng: '<rect width="30" height="20" fill="#fff"/><rect width="10" height="20" fill="#008751"/><rect x="20" width="10" height="20" fill="#008751"/>'
+  };
+  const flag = (k) => `<svg class="flag" viewBox="0 0 30 20" width="28" height="19" role="img" aria-hidden="true">${FLAGS[k]}</svg>`;
+  const PARTNERS = [
+    { n: "pi-tech", img: "pitech.jpeg", c: "Lesotho", f: "ls" },
+    { n: "Linfy Tech Solutions", img: "linfy2.jpeg", c: "South Africa", f: "za" },
+    { n: "Data Bloom", img: "data.jpeg", c: "Ghana", f: "gh" },
+    { n: "The Adunni Adedoyin Foundation", img: "adduni.jpeg", c: "Nigeria", f: "ng" },
+    { n: "SABA AEGIS", img: "saba.jpeg", c: "Nigeria", f: "ng" }
+  ];
+  const PEOPLE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><circle cx="17" cy="9" r="2.5"/><path d="M3 19c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5M15.5 14c3 0 5.5 1.6 5.5 5"/></svg>';
+  const ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+  sec.className = "sec partners-sec";
+  sec.innerHTML = `
+    <svg class="pt-wave" viewBox="0 0 1440 140" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="ptg" x1="0" x2="1"><stop offset="0" stop-color="#F2B93B"/><stop offset="1" stop-color="#C98A12"/></linearGradient></defs><path d="M0 140V60C70 80 150 118 250 140Z" fill="url(#ptg)" opacity=".9"/><path d="M1440 140V50c-80 24-170 64-260 90Z" fill="url(#ptg)" opacity=".9"/><path d="M0 120C240 60 520 150 760 120s520-40 680 10" fill="none" stroke="#2D7BFF" stroke-opacity=".35" stroke-width="2"/></svg>
+    <div class="wrap">
+      <header class="pt-head" data-reveal="up">
+        <span class="pt-pill">${PEOPLE}Our Partners</span>
+        <h2 id="partnersTitle">Our <em>Partners</em></h2>
+        <p>Working together to open pathways into technology.</p>
+        <i class="pt-bar" aria-hidden="true"></i>
+      </header>
+      <ul class="pt-grid">${PARTNERS.map((p, i) => `
+        <li class="pt-card" data-reveal="up" style="--i:${i}">
+          <span class="pt-logo"><img src="${p.img}" alt="${esc(p.n)} logo" loading="lazy" decoding="async" /></span>
+          <span class="pt-info"><strong class="pt-name">${esc(p.n)}</strong><span class="pt-country">${flag(p.f)}${esc(p.c)}</span></span>
+        </li>`).join("")}
+      </ul>
+      <div class="pt-cta" data-reveal="up"><a class="btn pt-btn" href="#contact">Become a Partner ${ARROW}</a></div>
+    </div>`;
+})();
+
 /* ---------- Team photos: fall back to initials if an image is missing ---------- */
 $$(".avatar img").forEach((img) => {
   const bad = () => { img.parentElement.classList.add("no-img"); img.remove(); };
